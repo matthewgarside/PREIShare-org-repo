@@ -1,0 +1,77 @@
+# Saved Properties pull request CI run log
+
+## Pull request
+
+- Branch: `feature/saved-properties`
+- Base branch: `main`
+- Pull request URL: https://github.com/matthewgarside/PREIShare-org-repo/pull/3
+- Pull request title: Add Saved Properties shortlist
+- Body source: `docs/saved-properties/pr-description.md`
+
+## Workflow
+
+- Workflow file: `.github/workflows/pr-ci.yml`
+- Workflow name: PR CI
+- Actual job name: `ci`
+- Scaffold-expected job name: `quality`
+- Job-name discrepancy: the workflow currently uses `ci`; `quality` is the instructor's scaffold expectation, not the actual workflow job name.
+- Trigger: `synchronize`
+- Successful run number: 6
+- Run URL: https://github.com/matthewgarside/PREIShare-org-repo/actions/runs/47024358817
+- Date and time observed: December 2, 2026, approximately 8:03 PM MST
+- Overall result: passed
+- Total workflow duration: 1 minute, 7 seconds
+- First run passed with no earlier failure: No
+
+## Step results
+
+| Step | Result |
+| --- | --- |
+| install | passed |
+| typecheck | passed |
+| build | passed |
+| lint | passed |
+| test | passed |
+
+## Earlier failure
+
+- Initial run: #5
+- Failed step: lint
+- Error: Calling setState synchronously within an effect can trigger cascading renders.
+- Lint rule: `react-hooks/set-state-in-effect`
+- Existing file corrected: `src/components/saved/MoreLikeThis.tsx`
+- Fix: corrected the React state management that caused the lint failure.
+- Later successful run: #6, using https://github.com/matthewgarside/PREIShare-org-repo/actions/runs/47024358817
+
+## Commit and run identity
+
+- Feature commit: `0b6801c68a730c767841e525e455de0e965d2192`
+- Short SHA: `0b6801c`
+- Commit message: `Update MoreLikeThis.tsx`
+- Actual checked-out merge SHA: not provided in the verified run information
+
+The feature commit is the commit associated with the successful run. A pull request synchronize run may check out a merge commit rather than the feature commit itself; no merge SHA was supplied, so it is not recorded as an invented value.
+
+## Warnings for human review
+
+- npm reported 17 dependency vulnerabilities, including 3 critical.
+- GitHub reported a Node.js 20 deprecation warning for existing workflow actions.
+
+These warnings are non-blocking for this run log and have not been reported as resolved.
+
+## Log commit
+
+- SHA: pending
+- Subsequent run URL: pending
+- Result: pending
+
+This section remains pending until this document is committed and pushed.
+
+## Limits
+
+- This log records the verified CI workflow result only.
+- It does not prove human approval.
+- It does not prove that the pull request was merged.
+- It does not prove that the feature works on the Production URL.
+- It does not prove resolution of the dependency vulnerabilities or the Node.js 20 deprecation warning.
+- No second workflow was added.
