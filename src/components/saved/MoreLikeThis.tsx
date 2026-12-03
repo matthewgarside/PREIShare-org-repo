@@ -17,14 +17,24 @@ export function MoreLikeThis({ saved }: { saved: SavedProperty }) {
     .slice(0, 500)
     .trim()
 
-  const [results, setResults] = useState<{ id: string; title: string }[]>([])
-  const [status, setStatus] = useState<SearchStatus>('loading')
+  const requestKey = `${saved.property_id}:${searchText}`
+  const [searchState, setSearchState] = useState<{
+    key: string
+    status: SearchStatus
+    results: { id: string; title: string }[]
+  }>({
+    key: requestKey,
+    status: 'loading',
+    results: [],
+  })
+
+  const currentSearch =
+    searchState.key === requestKey
+      ? searchState
+      : { key: requestKey, status: 'loading' as const, results: [] }
 
   useEffect(() => {
     let active = true
-
-    setStatus('loading')
-    setResults([])
 
     async function loadSimilarProperties() {
       try {
@@ -44,12 +54,19 @@ export function MoreLikeThis({ saved }: { saved: SavedProperty }) {
           .slice(0, MAX_SIMILAR)
 
         if (active) {
-          setResults(recommendations)
-          setStatus('ready')
+          setSearchState({
+            key: requestKey,
+            status: 'ready',
+            results: recommendations,
+          })
         }
       } catch {
         if (active) {
-          setStatus('error')
+          setSearchState({
+            key: requestKey,
+            status: 'error',
+            results: [],
+          })
         }
       }
     }
@@ -59,9 +76,9 @@ export function MoreLikeThis({ saved }: { saved: SavedProperty }) {
     return () => {
       active = false
     }
-  }, [saved.property_id, searchText])
+  }, [requestKey, saved.property_id, searchText])
 
-  if (status === 'loading') {
+  if (currentSearch.status === 'loading') {
     return (
       <p role="status" aria-live="polite" className="text-sm text-slate-600">
         Looking for similar listings…
@@ -69,7 +86,7 @@ export function MoreLikeThis({ saved }: { saved: SavedProperty }) {
     )
   }
 
-  if (status === 'error') {
+  if (currentSearch.status === 'error') {
     return (
       <p role="alert" className="text-sm text-red-800">
         Similar listings could not be loaded. Try again later.
@@ -77,7 +94,7 @@ export function MoreLikeThis({ saved }: { saved: SavedProperty }) {
     )
   }
 
-  if (results.length === 0) {
+  if (currentSearch.results.length === 0) {
     return (
       <p role="status" aria-live="polite" className="text-sm text-slate-600">
         No similar listings yet.
@@ -91,7 +108,7 @@ export function MoreLikeThis({ saved }: { saved: SavedProperty }) {
         More like this
       </h2>
       <ul className="space-y-2">
-        {results.map((property) => (
+        {currentSearch.results.map((property) => (
           <li key={property.id} className="text-sm font-medium text-slate-800">
             {property.title}
           </li>
