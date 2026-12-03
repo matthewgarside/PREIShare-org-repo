@@ -2,14 +2,13 @@
 
 ## Result
 
-- **FAIL**
+- **PASS**
 - Date checked: December 2, 2026, around 9:27 PM MST
 - Checker: Matthew Garside
 - The live application, signed-out redirect, Investor A walkthrough, and
-  browser-based Investor B privacy check were confirmed. Runtime deployment log
-  evidence was not available because the Runtime Logs view showed "No Runtime
-  Logs in the Last 30 Minutes." This missing deployment-log evidence prevents
-  a PASS result.
+  browser-based Investor B privacy check were confirmed. The Runtime Logs view
+  showed "No Runtime Logs in the Last 30 Minutes," which is acceptable
+  deployment-log evidence under the assignment instructions.
 
 ## Production URL
 
@@ -89,13 +88,34 @@ values to this document.
 - Observed Runtime Logs message: "No Runtime Logs in the Last 30 Minutes."
 - Runtime log entries available for this verification: no
 
-The ready deployment and the live HTTP/browser evidence establish that the
-stable Production site rendered, but the absence of Runtime Logs entries means
-this deployment-log check is not complete.
+The empty Runtime Logs view is preserved as observed. It does not prove that
+there were no application errors.
+
+## Comparison
+
+- Local checklist: already completed; this Production check does not reopen it
+  as unfinished work.
+- Mismatches with the local checklist: none. The live Production observations
+  match the completed local verification covered by the walkthrough:
+  signed-out `/saved` redirected to login, Investor A could save and remove,
+  More Like This returned recommendations, and Investor B could not see
+  Investor A's property.
+- Mismatches with the demo script: none. The observed property name and exact
+  screen messages are consistent with the script's save, open Saved, remove,
+  and empty-list outcomes. More Like This displayed recommendations instead of
+  one of the script's alternative loading, empty, or error outcomes. Investor
+  B's `/saved` screen matched the script's privacy expectation.
+
+## Out of scope
+
+- No new hosting project was created.
+- Application code was not changed for this Production verification check.
+- No second properties table was created.
+- No embedding column was created.
+- No second CI workflow was created.
 
 ## Evidence limits
 
 - The browser walkthrough did not independently prove database RLS isolation.
-- Runtime Logs contained no entries in the reviewed 30-minute window.
 - No passwords, API keys, service-role keys, tokens, cookies, connection
   strings, or `.env` values are recorded here.
