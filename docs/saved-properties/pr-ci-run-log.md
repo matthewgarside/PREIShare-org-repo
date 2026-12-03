@@ -59,13 +59,15 @@ The feature commit is the commit associated with the successful run. A pull requ
 
 These warnings are non-blocking for this run log and have not been reported as resolved.
 
-## Log commit
+## Log commit after the green feature run
 
-- SHA: pending
-- Subsequent run URL: pending
-- Result: pending
-
-This section remains pending until this document is committed and pushed.
+- Log commit SHA: `1f8c7ef07c624a82dc12dd445b457bc3a468df5c`
+- Newest CI run URL: https://github.com/matthewgarside/PREIShare-org-repo/actions/runs/47025109753
+- Run number: 7
+- Actual job name: `ci`
+- Newest result: passed
+- Job duration: 25 seconds
+- Observed: December 2, 2026, approximately 8:07 PM MST
 
 ## Limits
 
