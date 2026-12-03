@@ -7,7 +7,10 @@
 - Target branch: `main`
 - Review date: December 2, 2026
 - PR CI result: Green. Verified run #6 passed install, typecheck, build, lint, and test: [GitHub Actions run 47024358817](https://github.com/matthewgarside/PREIShare-org-repo/actions/runs/47024358817), recorded in [pr-ci-run-log.md](./pr-ci-run-log.md).
+- Green check is permission to merge: No
 - Merged in this step: No
+
+A green `pr-ci` check only confirms that the automated checks passed. It does not replace human review or authorize merging.
 
 ## Roles
 
@@ -17,6 +20,15 @@
 - AI assistant: Advisor only; it did not assign the human outcomes, approve, or merge the pull request.
 
 The role confirmation does not itself record a formal GitHub approval. Any formal approval and merge remain separate human actions.
+
+## AI suggested — not a decision
+
+### Review limits
+
+- role: advisor only
+- can_approve: no
+- can_merge: no
+- can_declare_preishare_safe: no
 
 ## Evidence reviewed
 
@@ -28,6 +40,16 @@ Matthew and Aaron confirmed reviewing:
 - The verified CI result and run identity in [pr-ci-run-log.md](./pr-ci-run-log.md).
 - The configured test script and saved-properties ownership test file, as well as the reported dependency and Node.js warnings.
 - The AI review instructions, Human Judgment Checklist, and PR approval roles.
+
+### Read-only sources
+
+The following existing Sprint 6 documents were read as review sources and were not edited:
+
+- `docs/ci/ai-pr-review-prompts.md`
+- `docs/ci/human-judgment-checklist.md`
+- `docs/ci/pr-approval-roles.md`
+
+The Sprint 6 sample review files were also not edited.
 
 ## Human judgment outcomes
 
